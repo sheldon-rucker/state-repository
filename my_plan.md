@@ -169,10 +169,10 @@ tests/
 - [x] Create `src/client_main.cpp` interactive CLI
 
 ### Step 5: Integration Tests
-- Create `tests/integration/integration_state_repo.cpp`
-- Test full request/response cycle
-- Test concurrent client scenarios
-- Test error handling paths
+- [x] Create `tests/integration/integration_state_repo.cpp`
+- [x] Test full request/response cycle
+- [x] Test concurrent client scenarios
+- [x] Test error handling paths
 
 ### Step 6: Update Build System
 - Update `CMakeLists.txt` with new targets:

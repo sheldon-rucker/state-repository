@@ -104,4 +104,17 @@ if(BUILD_TESTS)
     )
 
     gtest_discover_tests(test_protocol)
+
+    # Integration tests
+    add_executable(integration_state_repo
+        tests/integration/integration_state_repo.cpp
+    )
+
+    target_link_libraries(integration_state_repo
+        PRIVATE
+        state_repo_lib
+        GTest::gtest_main
+    )
+
+    gtest_discover_tests(integration_state_repo)
 endif()
