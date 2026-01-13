@@ -18,6 +18,13 @@ add_library(${PROJECT_NAME}_lib
     src/app.cpp
 )
 
+# State repository library
+add_library(state_repo_lib
+    src/state_store.cpp
+)
+
+target_include_directories(state_repo_lib PUBLIC ${PROJECT_SOURCE_DIR}/include)
+
 # Main executable
 add_executable(${PROJECT_NAME}
     src/main.cpp
@@ -54,4 +61,17 @@ if(BUILD_TESTS)
 
     include(GoogleTest)
     gtest_discover_tests(test_app)
+
+    # State store unit tests
+    add_executable(test_state_store
+        tests/unit/test_state_store.cpp
+    )
+
+    target_link_libraries(test_state_store
+        PRIVATE
+        state_repo_lib
+        GTest::gtest_main
+    )
+
+    gtest_discover_tests(test_state_store)
 endif()
