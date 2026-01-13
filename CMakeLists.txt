@@ -1,0 +1,57 @@
+cmake_minimum_required(VERSION 3.16)
+project(agent_demo VERSION 1.0.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# Compiler warnings
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    add_compile_options(-Wall -Wextra -Wpedantic)
+endif()
+
+# Include directories
+include_directories(${PROJECT_SOURCE_DIR}/include)
+
+# Main library
+add_library(${PROJECT_NAME}_lib
+    src/app.cpp
+)
+
+# Main executable
+add_executable(${PROJECT_NAME}
+    src/main.cpp
+)
+
+target_link_libraries(${PROJECT_NAME} PRIVATE ${PROJECT_NAME}_lib)
+
+# Testing
+option(BUILD_TESTS "Build the tests" ON)
+
+if(BUILD_TESTS)
+    enable_testing()
+
+    # Fetch Google Test
+    include(FetchContent)
+    FetchContent_Declare(
+        googletest
+        GIT_REPOSITORY https://github.com/google/googletest.git
+        GIT_TAG v1.14.0
+    )
+    FetchContent_MakeAvailable(googletest)
+
+    # Test executable
+    add_executable(test_app
+        tests/test_app.cpp
+    )
+
+    target_link_libraries(test_app
+        PRIVATE
+        ${PROJECT_NAME}_lib
+        GTest::gtest_main
+        GTest::gmock
+    )
+
+    include(GoogleTest)
+    gtest_discover_tests(test_app)
+endif()
