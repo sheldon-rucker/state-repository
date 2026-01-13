@@ -164,9 +164,9 @@ tests/
 - [x] Create `src/server_main.cpp` executable
 
 ### Step 4: Client Library & CLI
-- Create `include/client.hpp` with client class
-- Create `src/client.cpp` implementation
-- Create `src/client_main.cpp` interactive CLI
+- [x] Create `include/client.hpp` with client class
+- [x] Create `src/client.cpp` implementation
+- [x] Create `src/client_main.cpp` interactive CLI
 
 ### Step 5: Integration Tests
 - Create `tests/integration/integration_state_repo.cpp`

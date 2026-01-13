@@ -23,6 +23,7 @@ add_library(state_repo_lib
     src/state_store.cpp
     src/protocol.cpp
     src/server.cpp
+    src/client.cpp
 )
 
 target_include_directories(state_repo_lib PUBLIC ${PROJECT_SOURCE_DIR}/include)
@@ -40,6 +41,13 @@ add_executable(state_server
 )
 
 target_link_libraries(state_server PRIVATE state_repo_lib)
+
+# State client executable
+add_executable(state_client
+    src/client_main.cpp
+)
+
+target_link_libraries(state_client PRIVATE state_repo_lib)
 
 # Testing
 option(BUILD_TESTS "Build the tests" ON)
