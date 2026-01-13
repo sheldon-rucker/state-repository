@@ -158,10 +158,10 @@ tests/
 - [x] Create `tests/unit/test_protocol.cpp` with unit tests including edge cases
 
 ### Step 3: Server
-- Create `include/server.hpp` with socket server class
-- Create `src/server.cpp` with multi-threaded client handling
-- Add signal handler for graceful shutdown and socket cleanup
-- Create `src/server_main.cpp` executable
+- [x] Create `include/server.hpp` with socket server class
+- [x] Create `src/server.cpp` with multi-threaded client handling
+- [x] Add signal handler for graceful shutdown and socket cleanup
+- [x] Create `src/server_main.cpp` executable
 
 ### Step 4: Client Library & CLI
 - Create `include/client.hpp` with client class
