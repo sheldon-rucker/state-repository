@@ -175,13 +175,13 @@ tests/
 - [x] Test error handling paths
 
 ### Step 6: Update Build System
-- Update `CMakeLists.txt` with new targets:
-  - `state_repo_lib` - shared library
-  - `state_server` - server executable
-  - `state_client` - client executable
-  - `test_state_store` - unit test target
-  - `test_protocol` - unit test target
-  - `integration_state_repo` - integration test target
+- [x] Update `CMakeLists.txt` with new targets:
+  - [x] `state_repo_lib` - shared library
+  - [x] `state_server` - server executable
+  - [x] `state_client` - client executable
+  - [x] `test_state_store` - unit test target
+  - [x] `test_protocol` - unit test target
+  - [x] `integration_state_repo` - integration test target
 
 ## Key Design Decisions
 
