@@ -153,9 +153,9 @@ tests/
 - [x] Create `tests/unit/test_state_store.cpp` with unit tests
 
 ### Step 2: Protocol Layer
-- Create `include/protocol.hpp` with validation constants and command parsing
-- Create `src/protocol.cpp` implementation with input validation
-- Create `tests/unit/test_protocol.cpp` with unit tests including edge cases
+- [x] Create `include/protocol.hpp` with validation constants and command parsing
+- [x] Create `src/protocol.cpp` implementation with input validation
+- [x] Create `tests/unit/test_protocol.cpp` with unit tests including edge cases
 
 ### Step 3: Server
 - Create `include/server.hpp` with socket server class

@@ -21,6 +21,7 @@ add_library(${PROJECT_NAME}_lib
 # State repository library
 add_library(state_repo_lib
     src/state_store.cpp
+    src/protocol.cpp
 )
 
 target_include_directories(state_repo_lib PUBLIC ${PROJECT_SOURCE_DIR}/include)
@@ -74,4 +75,17 @@ if(BUILD_TESTS)
     )
 
     gtest_discover_tests(test_state_store)
+
+    # Protocol unit tests
+    add_executable(test_protocol
+        tests/unit/test_protocol.cpp
+    )
+
+    target_link_libraries(test_protocol
+        PRIVATE
+        state_repo_lib
+        GTest::gtest_main
+    )
+
+    gtest_discover_tests(test_protocol)
 endif()
